@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediGuide AI — Symptom Explainer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="container">
+    <header class="header">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        AI-Powered &nbsp;·&nbsp; Not a Medical Diagnosis
+      </div>
+      <h1 class="title">MediGuide <span class="accent">AI</span></h1>
+      <p class="subtitle">Describe your symptoms. Understand what they might mean.</p>
+    </header>
+    <section class="card" id="input-section">
+      <label class="field-label">Describe your symptoms</label>
+      <textarea id="symptom-input" rows="4" placeholder="e.g. I have a throbbing headache on the right side, mild nausea, and sensitivity to light since this morning..."></textarea>
+      <div class="quick-wrap">
+        <div class="quick-label">Quick add</div>
+        <div class="quick-chips" id="quick-chips"></div>
+      </div>
+      <button class="btn-primary" id="analyze-btn" onclick="analyzeSymptoms()">Analyze Symptoms →</button>
+    </section>
+    <div class="loading hidden" id="loading">
+      <div class="spinner"></div>
+      <p>Consulting MediGuide AI…</p>
+    </div>
+    <div class="error-box hidden" id="error-box"></div>
+    <div id="results" class="hidden">
+      <div class="sev-banner" id="sev-banner">
+        <span class="sev-icon" id="sev-icon"></span>
+        <div>
+          <div class="sev-label" id="sev-label"></div>
+          <div class="sev-reason" id="sev-reason"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">Overview</div>
+        <p class="summary-text" id="summary-text"></p>
+        <div class="specialist-row">
+          <span class="spec-prefix">Consult a</span>
+          <span class="spec-badge" id="specialist-badge"></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">Possible Conditions</div>
+        <div id="conditions-list"></div>
+      </div>
+      <div class="card">
+        <div class="section-label">What to do now</div>
+        <div id="steps-list"></div>
+      </div>
+      <div class="card" id="followup-card">
+        <div class="section-label">To refine the analysis</div>
+        <div id="followup-questions"></div>
+        <div class="followup-input-row">
+          <input type="text" id="followup-input" placeholder="Or type your own answer…" onkeydown="if(event.key==='Enter') sendFollowUp()" />
+          <button class="btn-indigo" onclick="sendFollowUp()">Send</button>
+        </div>
+      </div>
+      <div class="disclaimer" id="disclaimer-text"></div>
+      <button class="btn-reset" onclick="resetApp()">← Start New Analysis</button>
+    </div>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>
